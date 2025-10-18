@@ -1,0 +1,27 @@
+
+:root {
+    --default-background-color: white;
+    --default-text-color: black;
+    --main-container-margins: 0 60px;
+    --custom-body-text-color: #353A47;
+    --side-panel-background-color: #353A47;
+    --side-panel-text-color: #E9E3E6;
+    --rounded-corners: 50px;
+}
+
+body {
+    background-color: var(--default-background-color);
+    color: var(--default-text-color);
+}
+
+.container {
+    margin: var(--main-container-margins);
+}
+
+.panel-bar {
+    background-color: var(--side-panel-background-color);
+    width: 20%;
+    height: 100vh;
+    border-radius: var(--rounded-corners);
+}
+
