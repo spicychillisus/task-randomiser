@@ -1,27 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    --default-background-color: white;
-    --default-text-color: black;
-    --main-container-margins: 0 60px;
-    --custom-body-text-color: #353A47;
-    --side-panel-background-color: #353A47;
-    --side-panel-text-color: #E9E3E6;
-    --rounded-corners: 50px;
+    --primary-bg: #f8fafc;
+    --primary-text: #1e293b;
+    --sidebar-bg: #1e293b;
+    --sidebar-text: #f1f5f9;
+    --accent-color: #3b82f6;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --border-radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --normal: 400;
+    --medium: 500;
+    --semibold: 600;
+    --bold: 700;
 }
 
 body {
-    background-color: var(--default-background-color);
-    color: var(--default-text-color);
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+}
+
+body.dark {
+    --primary-bg: #0f172a;
+    --primary-text: #e2e8f0;
+    --sidebar-bg: #1e293b;
+    --sidebar-text: #f1f5f9;
 }
 
 .container {
-    margin: var(--main-container-margins);
+    display: flex;
+    height: 100vh;
+    padding: 16px;
+}
+
+.main-items {
+    display: flex;
+    flex: 1;
+    gap: 24px;
 }
 
 .panel-bar {
-    background-color: var(--side-panel-background-color);
-    width: 20%;
-    height: 100vh;
-    border-radius: var(--rounded-corners);
+    background-color: var(--sidebar-bg);
+    width: 280px;
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s ease;
 }
 
+.panel-bar-header {
+    color: var(--sidebar-text);
+    font-weight: var(--bold);
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+}
+
+.panel-bar-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-grow: 1;
+}
+
+.project-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    color: var(--sidebar-text);
+    font-weight: var(--medium);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(4px);
+}
+
+.project-item.selected {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.project-icon {
+    font-size: 1.2rem;
+}
+
+.add-project {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.add-project input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--sidebar-text);
+    font-weight: var(--normal);
+    flex-grow: 1;
+    transition: background-color 0.2s ease;
+}
+
+.add-project input:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.add-project-btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--success-color);
+    color: white;
+    cursor: pointer;
+    font-weight: var(--semibold);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-project-btn:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+}
+
+.theme-toggle {
+    margin-top: auto;
+}
+
+.theme-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    font-weight: var(--semibold);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-btn:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.main-section {
+    flex-grow: 1;
+    padding: 24px;
+    background-color: var(--primary-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s ease;
+}
+
+.main-section-title {
+    font-size: 1.75rem;
+    font-weight: var(--bold);
+    margin-bottom: 24px;
+    color: var(--primary-text);
+}
+
+.task-input {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.task-input-field {
+    flex-grow: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-weight: var(--normal);
+    background-color: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.dark .task-input-field {
+    background-color: #1e293b;
+    border-color: #475569;
+    color: var(--primary-text);
+}
+
+.task-input-field:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.add-task-btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--success-color);
+    color: white;
+    cursor: pointer;
+    font-weight: var(--semibold);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-task-btn:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.dark .task-item {
+    background-color: #1e293b;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.15);
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent-color);
+}
+
+.task-item .completed {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.delete-btn {
+    margin-left: auto;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    background-color: var(--danger-color);
+    color: white;
+    cursor: pointer;
+    font-weight: var(--semibold);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+    transform: scale(1.1);
+}
+
+.no-tasks, .no-project {
+    color: #64748b;
+    font-weight: var(--medium);
+    text-align: center;
+    padding: 24px;
+}
