@@ -18,8 +18,23 @@ model Tasks {
   id Int @id @default(autoincrement())
   name String 
   description String?
+  completedOn DateTime
+  updatedOn DateTime
+  taskPriorityId Int
   projectTasks ProjectTasks[]
   @@map("tasks")
+}
+
+model TaskPriority {
+  id Int @id @default(autoincrement())
+  name String
+  @@map("task_priority")
+}
+
+model ProjectRoles {
+  id Int @id @default(autoincrement())
+  name String
+  @@map("project_roles")
 }
 
 model Projects {
@@ -28,6 +43,9 @@ model Projects {
   description String?
   archived Boolean
   projectTasks ProjectTasks[]
+  slug String @unique
+  createdOn DateTime
+  estimatedDeadline DateTime
   @@map("projects")
 }
 
@@ -46,13 +64,32 @@ model ProjectTasks {
 }
 
 model Users {
-  id Int @id @default(autoincrement())
-  username String
-  email String
+  id        Int       @id @default(autoincrement())
+  username  String    @unique
+  email     String    @unique
   firstName String
-  lastName String?
+  lastName  String?
+  comments  Comments[]  // One user has many comments
 
-  @@unique([email])
   @@map("users")
+}
+
+model Comments {
+  id        Int      @id @default(autoincrement())
+  content   String
+  userId    Int       // Foreign key (camelCase convention)
+  createdOn DateTime @default(now())
+
+  // Relation: one comment belongs to one user
+  user      Users    @relation(fields: [userId], references: [id])
+
+  @@map("comments")
+}
+
+model UserTasks {
+  id        Int      @id @default(autoincrement())
+  username String
+  assignedOn DateTime
+  complete_by DateTime?
 }
 

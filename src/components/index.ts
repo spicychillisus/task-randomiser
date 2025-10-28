@@ -1,2 +1,3 @@
 import Modal from "./Modal";
-export { Modal };
+import Sidebar from "./Sidebar";
+export { Modal, Sidebar };

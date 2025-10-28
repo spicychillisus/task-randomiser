@@ -1,5 +1,13 @@
+/* ============================================================= */
+/*  style.css – GLOBAL STYLES (sidebar styles moved to sidebar.css) */
+/* ============================================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
+/* ----------------------------------------------------------------
+   CSS Variables (shared with sidebar – keep them here so the whole
+   app can use them)
+   ---------------------------------------------------------------- */
 :root {
     --primary-bg: #f8fafc;
     --primary-text: #1e293b;
@@ -14,8 +22,13 @@
     --medium: 500;
     --semibold: 600;
     --bold: 700;
+    --rounded: 20px;
+    --container-border: #1e293b;
 }
 
+/* ----------------------------------------------------------------
+   Body & Dark Mode
+   ---------------------------------------------------------------- */
 body {
     background-color: var(--primary-bg);
     color: var(--primary-text);
@@ -31,6 +44,9 @@ body.dark {
     --sidebar-text: #f1f5f9;
 }
 
+/* ----------------------------------------------------------------
+   Layout Containers
+   ---------------------------------------------------------------- */
 .container {
     display: flex;
     height: 100vh;
@@ -39,126 +55,14 @@ body.dark {
 
 .main-items {
     display: flex;
+    flex-direction: row;
     flex: 1;
     gap: 24px;
 }
 
-.sidebar-text {
-    color: var(--sidebar-text);
-    font-weight: var(--normal);
-}
-
-.panel-bar {
-    background-color: var(--sidebar-bg);
-    width: 280px;
-    border-radius: var(--border-radius);
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    box-shadow: var(--shadow);
-    transition: background-color 0.3s ease;
-}
-
-.panel-bar-header {
-    color: var(--sidebar-text);
-    font-weight: var(--bold);
-    font-size: 1.5rem;
-    margin-bottom: 24px;
-}
-
-.panel-bar-content {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    flex-grow: 1;
-    justify-content: space-between;
-}
-
-.project-item {
-    padding: 12px 16px;
-    cursor: pointer;
-    border-radius: 8px;
-    color: var(--sidebar-text);
-    font-weight: var(--medium);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.project-item:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    transform: translateX(4px);
-}
-
-.project-item.selected {
-    background-color: var(--accent-color);
-    color: white;
-}
-
-.project-icon {
-    font-size: 1.2rem;
-}
-
-.add-project {
-    display: flex;
-    gap: 8px;
-    margin-top: 16px;
-}
-
-.add-project input {
-    padding: 10px;
-    border-radius: 8px;
-    border: none;
-    background-color: rgba(255, 255, 255, 0.15);
-    color: var(--sidebar-text);
-    font-weight: var(--normal);
-    flex-grow: 1;
-    transition: background-color 0.2s ease;
-}
-
-.add-project input:focus {
-    outline: none;
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-.add-project-btn {
-    padding: 10px 16px;
-    border-radius: 8px;
-    border: none;
-    background-color: var(--success-color);
-    color: white;
-    cursor: pointer;
-    font-weight: var(--semibold);
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.add-project-btn:hover {
-    background-color: #059669;
-    transform: translateY(-2px);
-}
-
-.theme-toggle {
-    margin-top: auto;
-}
-
-.theme-btn {
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    border: none;
-    background-color: var(--accent-color);
-    color: white;
-    cursor: pointer;
-    font-weight: var(--semibold);
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.theme-btn:hover {
-    background-color: #2563eb;
-    transform: translateY(-2px);
-}
-
+/* ----------------------------------------------------------------
+   Main Section (right-hand side)
+   ---------------------------------------------------------------- */
 .main-section {
     flex-grow: 1;
     padding: 24px;
@@ -170,11 +74,13 @@ body.dark {
 
 .main-section-title {
     font-size: 1.75rem;
-    font-weight: var(--bold);
-    margin-bottom: 24px;
+    font-weight: var(--bold);   
     color: var(--primary-text);
 }
 
+/* ----------------------------------------------------------------
+   Task Input
+   ---------------------------------------------------------------- */
 .task-input {
     display: flex;
     gap: 12px;
@@ -219,6 +125,10 @@ body.dark .task-input-field {
     transform: translateY(-2px);
 }
 
+
+/* ----------------------------------------------------------------
+   Task List & Items
+   ---------------------------------------------------------------- */
 .task-list {
     display: flex;
     flex-direction: column;
@@ -256,6 +166,9 @@ body.dark .task-item {
     color: #94a3b8;
 }
 
+/* ----------------------------------------------------------------
+   Delete Button (used in task list)
+   ---------------------------------------------------------------- */
 .delete-btn {
     margin-left: auto;
     padding: 8px;
@@ -273,15 +186,77 @@ body.dark .task-item {
     transform: scale(1.1);
 }
 
-.no-tasks, .no-project {
+/* ----------------------------------------------------------------
+   Empty States
+   ---------------------------------------------------------------- */
+.no-tasks,
+.no-project {
     color: #64748b;
     font-weight: var(--medium);
     text-align: center;
     padding: 24px;
 }
 
-.navbar-links {
+/* ----------------------------------------------------------------
+   Font-weight helper classes (used globally)
+   ---------------------------------------------------------------- */
+.inter-font-normal   { font-weight: var(--normal); }
+.inter-font-medium   { font-weight: var(--medium); }
+.inter-font-semibold { font-weight: var(--semibold); }
+.inter-font-bold     { font-weight: var(--bold); }
+
+
+.project-input-form {
+    padding: 10px 0px;
+    display: grid;
+}
+
+.project-input-form-text {
+    color: var(--primary-text)
+}
+
+.project-input-form-input-field {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 4px;
 }
+
+.project-input-form-box {
+    padding: 10px 10px;
+    border-radius: var(--border-radius);
+}
+
+.project-input-metadata {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.no-projects {
+    color: var(--sidebar-text)
+}
+
+.project-date-of-completion-input {
+    padding: 10px 0;
+}
+
+.project-input-form-box.deadline-date-input {
+    width: 25%;
+}
+
+.tasks-and-members-container {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px 0px;
+}
+
+.add-project-tasks-container,
+.add-project-members-container {
+    width: 50%;
+    height: 100%;
+    border: 1px solid var(--container-border);
+    padding: 10px;
+    border-radius: var(--rounded);
+}
+
