@@ -15,4 +15,18 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+
+    const newProject = await prisma.projects.create({
+        data: {
+            name: name,
+            description: description,
+            archived: false
+        }
+    })
+
+    return NextResponse.json({
+        message: "project made",
+        project: newProject
+    }, {status: 201})
+
 }

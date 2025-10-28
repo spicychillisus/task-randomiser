@@ -43,6 +43,11 @@ body.dark {
     gap: 24px;
 }
 
+.sidebar-text {
+    color: var(--sidebar-text);
+    font-weight: var(--normal);
+}
+
 .panel-bar {
     background-color: var(--sidebar-bg);
     width: 280px;
@@ -66,6 +71,7 @@ body.dark {
     flex-direction: column;
     gap: 12px;
     flex-grow: 1;
+    justify-content: space-between;
 }
 
 .project-item {
@@ -272,4 +278,10 @@ body.dark .task-item {
     font-weight: var(--medium);
     text-align: center;
     padding: 24px;
+}
+
+.navbar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }

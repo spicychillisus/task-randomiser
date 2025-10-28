@@ -3,14 +3,12 @@
 import "./styles/style.css";
 import { useState, useEffect } from "react";
 import { Task, Project } from "../types/index";
+import Link from "next/link";
 
 export default function Home() {
   const [mode, setMode] = useState<"light" | "dark">("light");
-  /* const [projects, setProjects] = useState<Project[]>([
-    { id: 1, name: "Project 1", tasks: [] },
-    { id: 2, name: "Project 2", tasks: [] },
-  ]); */
   const [projects, setProjects] = useState<Project[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(1);
   const [newProjectName, setNewProjectName] = useState("");
   const [newTaskTitle, setNewTaskTitle] = useState("");
@@ -20,6 +18,7 @@ export default function Home() {
     document.body.className = mode;
   }, [mode]);
 
+  // useeffect to get all of the things
   useEffect(() => {
     async function getAllProjects() {
       try {
@@ -32,6 +31,10 @@ export default function Home() {
       } catch (error) {
         console.error("Error:", error);
       }
+    }
+
+    async function addNewProject() {
+
     }
 
     getAllProjects();
@@ -106,18 +109,35 @@ export default function Home() {
             <h1>Projects</h1>
           </div>
           <div className="panel-bar-content">
-            {projects.map((project) => (
-              <div
-                key={project.id}
-                className={`project-item inter-font-normal ${
-                  selectedProjectId === project.id ? "selected" : ""
-                }`}
-                onClick={() => setSelectedProjectId(project.id)}
-              >
-                <span className="project-icon">📋</span>
-                {project.name}
-              </div>
-            ))}
+            <nav>
+              <ul>
+                <li className="navbar-links">
+                  <Link href={'/'}>
+                    <span className="sidebar-text">Home</span>
+                  </Link>
+                  <Link href={'/'}>
+                    <span className="sidebar-text">Account</span>
+                  </Link>
+                  <Link href={'/'}>
+                    <span className="sidebar-text">Settings</span>
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+            <div className="projects">
+              {projects.map((project) => (
+                <div
+                  key={project.id}
+                  className={`project-item inter-font-normal ${
+                    selectedProjectId === project.id ? "selected" : ""
+                  }`}
+                  onClick={() => setSelectedProjectId(project.id)}
+                >
+                  <span className="project-icon">📋</span>
+                  {project.name}
+                </div>
+              ))}
+            </div>
             <div className="add-project">
               <input
                 type="text"
@@ -130,13 +150,15 @@ export default function Home() {
                 Add
               </button>
             </div>
-            <div className="theme-toggle">
-              <button
-                onClick={() => setMode(mode === "light" ? "dark" : "light")}
-                className="inter-font-semibold theme-btn"
-              >
-                {mode === "light" ? "🌙 Dark" : "☀️ Light"} Mode
-              </button>
+            <div>
+              <div className="theme-toggle">
+                <button
+                  onClick={() => setMode(mode === "light" ? "dark" : "light")}
+                  className="inter-font-semibold theme-btn"
+                >
+                  {mode === "light" ? "🌙 Dark" : "☀️ Light"} Mode
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -157,7 +179,7 @@ export default function Home() {
                   Add Task
                 </button>
               </div>
-              <div className="task-list">
+              {/* <div className="task-list">
                 {selectedProject.tasks.length > 0 ? (
                   selectedProject.tasks.map((task) => (
                     <div key={task.id} className="task-item inter-font-normal">
@@ -179,7 +201,7 @@ export default function Home() {
                 ) : (
                   <p className="inter-font-normal no-tasks">No tasks yet. Add one above!</p>
                 )}
-              </div>
+              </div> */}
             </>
           ) : (
             <p className="inter-font-normal no-project">Select a project to view tasks</p>

@@ -26,6 +26,7 @@ model Projects {
   id Int @id @default(autoincrement())
   name String
   description String?
+  archived Boolean
   projectTasks ProjectTasks[]
   @@map("projects")
 }
@@ -42,5 +43,16 @@ model ProjectTasks {
   // Optional: prevent duplicates (same task assigned twice to the same project)
   @@unique([projectId, taskId])
   @@map("project_tasks")
+}
+
+model Users {
+  id Int @id @default(autoincrement())
+  username String
+  email String
+  firstName String
+  lastName String?
+
+  @@unique([email])
+  @@map("users")
 }
 
