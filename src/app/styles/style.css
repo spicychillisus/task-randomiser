@@ -238,10 +238,13 @@ body.dark .task-item {
 
 .project-date-of-completion-input {
     padding: 10px 0;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
 }
 
 .project-input-form-box.deadline-date-input {
-    width: 25%;
+    
 }
 
 .tasks-and-members-container {
@@ -258,5 +261,17 @@ body.dark .task-item {
     border: 1px solid var(--container-border);
     padding: 10px;
     border-radius: var(--rounded);
+}
+
+.toggle-box {
+    height: 100%;
+    width: 8%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.toggle-box-wrapper {
+    height: 50%;
 }
 

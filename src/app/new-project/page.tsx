@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Sidebar from "@/components/Sidebar";
+import { Toggle } from "@/components";
 import { Project } from "@/types/index";
 import "../styles/style.css";
 import "@/app/styles/sidebar.css";
@@ -60,6 +61,10 @@ export default function AddNewProject() {
                     <input type="date" name="" id="" className="project-input-form-box deadline-date-input"/>
                     <span>You can change this date later on</span>
                 </div>
+                <div className="toggle-box">
+                  <Toggle />
+                </div>
+                
             </div>
             <div className="tasks-and-members">
                 <div className="tasks-and-members-header">

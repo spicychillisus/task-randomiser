@@ -1,3 +1,4 @@
 import Modal from "./Modal";
 import Sidebar from "./Sidebar";
-export { Modal, Sidebar };
+import Toggle from "./Toggle";
+export { Modal, Sidebar, Toggle };

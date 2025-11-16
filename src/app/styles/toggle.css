@@ -1,0 +1,59 @@
+:root {
+  --toggled-bg: #00b06f;
+  --untoggled-bg: #dfe0ff;
+  --toggle-btn-border: #1e293b;
+  --toggle-btn-circle: white;
+  --toggle-button-rounded: 9999px;
+  --border-width: 1px;
+}
+
+.toggle-container {
+  width: 100%;
+  height: 50%;
+  aspect-ratio: 2 / 1; /* height auto scales with width */
+  background-color: var(--untoggled-bg);
+  border-radius: var(--toggle-button-rounded);
+  border: var(--border-width) solid var(--toggle-btn-border);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s;
+}
+
+.toggle-options-wrapper {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+/* Hide radios */
+.toggle-options-wrapper input[type="radio"] {
+  display: none;
+}
+
+/* The circle (label is the clickable knob) */
+.toggle-option {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 30%;
+  height: 80%;
+  background-color: var(--toggle-btn-circle);
+  border-radius: var(--toggle-button-rounded);
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* When the second radio is checked, move circle to the right */
+#option2:checked + label.toggle-option {
+  transform: translateX(200%);
+}
+
+/* Change background when toggled */
+#option2:checked ~ .toggle-option {
+  background-color: var(--toggle-btn-circle);
+}
+
+.toggle-container:has(#option2:checked) {
+  background-color: var(--toggled-bg);
+}

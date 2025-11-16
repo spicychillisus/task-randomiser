@@ -17,7 +17,7 @@ export default function ProjectDropdown(id: string) {
 
     useEffect(() => {
         async function getProjectName() {
-
+            const project = await fetch('');
         }
     }, [])
 
